@@ -11,4 +11,7 @@ public interface SubscriptionRepository extends JpaRepository<Subscription, Long
 
     // all of a user's subscriptions
     List<Subscription> findByUserId(Long userId);
+
+    // true if this Razorpay payment was already used for a subscription
+    boolean existsByPaymentId(String paymentId);
 }

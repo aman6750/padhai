@@ -34,13 +34,14 @@ public class SubscriptionService {
         this.subscriptionRepository = subscriptionRepository;
     }
 
-    // Called when a payment succeeds — activates 1 month
-    public Subscription activateSubscription(Long userId) {
+    // Called when a payment succeeds — activates 1 month and remembers the payment id
+    public Subscription activateSubscription(Long userId, String paymentId) {
         Subscription sub = new Subscription();
         sub.setUserId(userId);
         sub.setStartDate(LocalDate.now());
         sub.setEndDate(LocalDate.now().plusMonths(1)); // 1 month from today
         sub.setStatus("ACTIVE");
+        sub.setPaymentId(paymentId);                    // NEW: save which payment paid for it
         return subscriptionRepository.save(sub);
     }
 
@@ -86,6 +87,11 @@ public class SubscriptionService {
                 return false; // signature invalid → reject
             }
 
+            // NEW: this payment was already used once → reject (no free repeat months)
+            if (subscriptionRepository.existsByPaymentId(paymentId)) {
+                return false;
+            }
+
             // Step 2: fetch the actual payment from Razorpay and check the amount
             RazorpayClient client = new RazorpayClient(razorpayKeyId, razorpayKeySecret);
             Payment payment = client.payments.fetch(paymentId);
@@ -102,7 +108,7 @@ public class SubscriptionService {
             }
 
             // All checks passed → activate subscription
-            activateSubscription(userId);
+            activateSubscription(userId, paymentId);
             return true;
 
         } catch (Exception e) {

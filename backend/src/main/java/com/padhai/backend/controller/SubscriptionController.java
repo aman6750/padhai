@@ -1,6 +1,5 @@
 package com.padhai.backend.controller;
 import java.util.Map;
-import com.padhai.backend.entity.Subscription;
 import com.padhai.backend.entity.User;
 import com.padhai.backend.service.SubscriptionService;
 import com.padhai.backend.service.UserService;
@@ -45,13 +44,6 @@ public class SubscriptionController {
         String email = (String) SecurityContextHolder.getContext()
                 .getAuthentication().getPrincipal();
         return userService.getByEmail(email);
-    }
-
-    // FAKE payment confirmation (Path A) — activates 1 month
-    @PostMapping("/confirm-payment")
-    public Subscription confirmPayment() {
-        User user = currentUser();
-        return subscriptionService.activateSubscription(user.getId());
     }
 
     // Check my current subscription status

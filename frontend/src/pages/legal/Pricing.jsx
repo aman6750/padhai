@@ -6,7 +6,7 @@ function Pricing() {
 
       <div className="card" style={{ maxWidth: '400px' }}>
         <h3>Monthly Subscription</h3>
-        <p style={{ fontSize: '32px', fontWeight: 'bold', color: '#2563eb', margin: '10px 0' }}>₹500 <span style={{ fontSize: '16px', color: '#666' }}>/ month</span></p>
+        <p style={{ fontSize: '32px', fontWeight: 'bold', color: '#2563eb', margin: '10px 0' }}>₹1000 <span style={{ fontSize: '16px', color: '#666' }}>/ month</span></p>
         <p>Includes:</p>
         <ul>
           <li>All video lessons</li>

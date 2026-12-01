@@ -24,4 +24,11 @@ public class Subscription {
 
     // "ACTIVE" or "EXPIRED"
     private String status;
+
+    // Razorpay payment id that paid for this subscription.
+    // unique = true → the database refuses the same payment twice.
+    @Column(unique = true)
+    private String paymentId;
+
+
 }
